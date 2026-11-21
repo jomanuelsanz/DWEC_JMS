@@ -1,2 +1,1 @@
-# DWEC_JMS
-Día 1 // 10.09.2026 // Repositorio para la asignatura Desarrollo Web Entorno Cliente
+Este será el README de la práctica 4
