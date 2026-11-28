@@ -1,1 +1,29 @@
-Este será el README de la práctica 4
+# Práctica 4 - DWEC
+
+## Juego de escape
+
+El objetivo de esta práctica es desarrollar un juego de escape con tres salas, en las que será necesario resolver diferentes retos utilizando los contenidos de JavaScript de la Unidad 4.
+
+## Objetivos
+
+- Trabajar con objetos y sus propiedades.
+- Utilizar referencias, copias y clonación de objetos.
+- Practicar métodos de Arrays.
+- Utilizar Map y Set.
+- Aplicar Spread y desestructuración.
+- Trabajar con clases, herencia y módulos.
+- Controlar errores y excepciones.
+
+## Estructura del proyecto
+
+- `index.html`: página principal del juego.
+- `css/`: hojas de estilo.
+- `js/`: archivos JavaScript.
+- `js/salas/`: archivos correspondientes a las tres salas del juego.
+
+## Progreso
+
+### Día 1
+- Creada la estructura inicial del proyecto.
+- Creado el archivo HTML principal.
+- Creados los archivos CSS y JavaScript iniciales.

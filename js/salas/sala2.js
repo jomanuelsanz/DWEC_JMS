@@ -1,0 +1,1 @@
+// Esta será la segunda sala del juego de escape
