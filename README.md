@@ -27,3 +27,7 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Creada la estructura inicial del proyecto.
 - Creado el archivo HTML principal.
 - Creados los archivos CSS y JavaScript iniciales.
+### Día 2
+- Creado el primer objeto de la Sala 1.
+- Añadidas propiedades con tipos de datos simples.
+- Comprobado el objeto desde la consola del navegador.
