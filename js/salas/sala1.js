@@ -9,6 +9,15 @@ const sala1 = {
         material: "metal",
         bloqueada: true,
         codigo: "1234",
+
+        // Método dentro del objeto puerta, para consultar el estado 
+        mostrarEstado() {
+            if (this.bloqueada) {
+                return "La puerta está bloqueada";
+            } else {
+                return "La puerta está abierta";
+            }
+        }
     }
 };
 
@@ -20,3 +29,5 @@ console.log(sala1.puerta.material);
 console.log(sala1.puerta.bloqueada);
 console.log(sala1.puerta.codigo);
 
+// Consultar el estado de la puerta (abierta o cerrada)
+console.log(sala1.puerta.mostrarEstado());
