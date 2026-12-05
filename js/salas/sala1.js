@@ -45,3 +45,13 @@ copiaSala1.nombre = "Copia de la habitación";
 // Mostrar el objeto original y la copia
 console.log("Objeto original:", sala1);
 console.log("Objeto copiado:", copiaSala1);
+
+// Comprobamos las referencias del objeto anidado
+console.log("¿Comparten la misma puerta?", sala1.puerta === copiaSala1.puerta);
+
+// Modificamos una propiedad de la puerta desde la copia
+copiaSala1.puerta.bloqueada = false;
+
+// Mostramos el estado de la puerta en ambos objetos
+console.log("Estado de la puerta en el objeto original:", sala1.puerta.mostrarEstado());
+console.log("Estado de la puerta en la copia:", copiaSala1.puerta.mostrarEstado());

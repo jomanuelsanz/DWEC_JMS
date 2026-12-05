@@ -47,3 +47,8 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Añadida la clonación del objeto de la Sala 1 mediante `Object.assign()`.
 - Creada una copia del objeto original.
 - Comprobado que modificar una propiedad simple de la copia no modifica la misma propiedad del objeto original.
+
+### Commit 6
+- Comprobadas las referencias de objetos mediante el operador `===`.
+- Practicada la modificación de una propiedad de un objeto anidado.
+- Comprobado que `Object.assign()` realiza una copia superficial y mantiene las referencias de los objetos anidados.
