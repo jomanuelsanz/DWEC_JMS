@@ -42,3 +42,8 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Añadido un método al objeto puerta para consultar su estado.
 - Introducido el uso de la palabra clave `this`.
 - Practicada la llamada a métodos de objetos.
+  
+### Commit 5
+- Añadida la clonación del objeto de la Sala 1 mediante `Object.assign()`.
+- Creada una copia del objeto original.
+- Comprobado que modificar una propiedad simple de la copia no modifica la misma propiedad del objeto original.

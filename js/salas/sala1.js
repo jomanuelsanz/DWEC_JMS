@@ -31,3 +31,17 @@ console.log(sala1.puerta.codigo);
 
 // Consultar el estado de la puerta (abierta o cerrada)
 console.log(sala1.puerta.mostrarEstado());
+
+
+// Crear copia del objeto sala1
+// Object.assign() permite copiar las propiedades de un objeto a otro.
+// {} crea un objeto vacío que recibirá las propiedades.
+// sala1 es el objeto del que queremos copiar las propiedades.
+const copiaSala1 = Object.assign({}, sala1); 
+
+// Modificamos el nombre de la copia
+copiaSala1.nombre = "Copia de la habitación";
+
+// Mostrar el objeto original y la copia
+console.log("Objeto original:", sala1);
+console.log("Objeto copiado:", copiaSala1);
