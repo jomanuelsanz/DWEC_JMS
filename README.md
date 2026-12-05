@@ -31,3 +31,7 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Creado el primer objeto de la Sala 1.
 - Añadidas propiedades con tipos de datos simples.
 - Comprobado el objeto desde la consola del navegador.
+### Día 3
+- Añadido un objeto anidado dentro del objeto de la Sala 1.
+- Incorporadas propiedades para representar la puerta de la habitación.
+- Practicado el acceso a propiedades de objetos anidados mediante la notación de punto.

@@ -5,6 +5,18 @@ const sala1 = {
     descripcion: "Te encuentras en una habitación cerrada. Necesitas encontrar la forma de escapar",
     abierta: false,
     intentos: 3,
+    puerta: {
+        material: "metal",
+        bloqueada: true,
+        codigo: "1234",
+    }
 };
 
+// Mostrar información de la sala
 console.log(sala1);
+
+// Mostrar información de la puerta
+console.log(sala1.puerta.material);
+console.log(sala1.puerta.bloqueada);
+console.log(sala1.puerta.codigo);
+
