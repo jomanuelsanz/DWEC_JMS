@@ -52,3 +52,10 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Comprobadas las referencias de objetos mediante el operador `===`.
 - Practicada la modificación de una propiedad de un objeto anidado.
 - Comprobado que `Object.assign()` realiza una copia superficial y mantiene las referencias de los objetos anidados.
+
+### Commit 7
+- Introducida la clonación profunda mediante `structuredClone()`.
+- Creada una copia independiente de un objeto con propiedades anidadas.
+- Comparadas las diferencias entre la copia superficial y la copia profunda.
+- Comprobado que modificar el objeto anidado de la copia profunda no modifica el original.
+

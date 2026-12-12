@@ -42,16 +42,36 @@ const copiaSala1 = Object.assign({}, sala1);
 // Modificamos el nombre de la copia
 copiaSala1.nombre = "Copia de la habitación";
 
-// Mostrar el objeto original y la copia
-console.log("Objeto original:", sala1);
-console.log("Objeto copiado:", copiaSala1);
-
-// Comprobamos las referencias del objeto anidado
+// Comprobar las referencias del objeto anidado
 console.log("¿Comparten la misma puerta?", sala1.puerta === copiaSala1.puerta);
 
-// Modificamos una propiedad de la puerta desde la copia
+// Modificar una propiedad de la puerta desde la copia
 copiaSala1.puerta.bloqueada = false;
 
-// Mostramos el estado de la puerta en ambos objetos
-console.log("Estado de la puerta en el objeto original:", sala1.puerta.mostrarEstado());
-console.log("Estado de la puerta en la copia:", copiaSala1.puerta.mostrarEstado());
+// Mostrar el estado de la puerta en ambos objetos
+console.log("Puerta del objeto original:", sala1.puerta.mostrarEstado());
+console.log("Puerta del objeto copiado:", copiaSala1.puerta.mostrarEstado());
+
+
+// Crear un objeto sin métodos para practicar la clonación profunda
+const datosSala1 = {
+    nombre: sala1.nombre,
+    puerta: {
+        material: sala1.puerta.material,
+        bloqueada: sala1.puerta.bloqueada,
+        codigo: sala1.puerta.codigo
+    }
+};
+
+// Crear una copia profunda
+const copiaProfundaSala1 = structuredClone(datosSala1);
+
+// Comprobar si comparten el mismo objeto puerta
+console.log("¿Comparten la puerta?", datosSala1.puerta === copiaProfundaSala1.puerta);
+
+// Modificar la puerta de la copia profunda
+copiaProfundaSala1.puerta.bloqueada = true;
+
+// Mostrar los resultados
+console.log("Puerta original:", datosSala1.puerta.bloqueada);
+console.log("Puerta de la copia profunda:", copiaProfundaSala1.puerta.bloqueada);
