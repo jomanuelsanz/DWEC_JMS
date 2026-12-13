@@ -1,55 +1,38 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Escape - DWEC</title>
 
-    <title>Juego de Escape</title>
-
-    <!-- Enlace a la hoja de estilos -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Archivo JavaScript principal -->
     <script src="js/main.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Título principal del juego -->
     <h1>Juego de Escape</h1>
 
-    <!-- Introducción -->
-    <p>Práctica 4: DWEC</p>
+    <p>Bienvenido al juego de escape. Tendrás que superar tres salas resolviendo diferentes retos.</p>
 
-    <p>
-        El juego tendrá tres salas que habrá que resolver
-        para poder escapar.
-    </p>
+    <p>¡Demuestra tus conocimientos y consigue escapar!</p>
 
-    <!-- Primera sala -->
     <h2>Sala 1: La habitación cerrada</h2>
 
-    <p>
-        Te encuentras en una habitación cerrada.
-        Necesitas descubrir el código de la puerta para escapar.
-    </p>
+    <p>Necesitas encontrar el código de la puerta para poder escapar.</p>
 
-    <!-- Información de los intentos -->
-    <p id="mensajeSala1">
-        Dispones de 3 intentos para abrir la puerta.
-    </p>
+    <button id="btnComprobarCodigo">Comprobar código</button>
 
-    <!-- Botón para iniciar el reto -->
-    <button id="btnComprobarCodigo">Introducir código</button>
-
-    <!-- Mensaje del resultado -->
+    <p id="mensajeSala1"></p>
     <p id="resultadoSala1"></p>
 
-    <!-- Cargar los archivos de las salas -->
+
+    <!-- Archivos JavaScript de las salas -->
     <script src="js/salas/sala1.js"></script>
     <script src="js/salas/sala2.js"></script>
 
 </body>
+
 </html>

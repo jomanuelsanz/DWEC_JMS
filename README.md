@@ -66,3 +66,9 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Introducido el control de excepciones mediante try...catch.
 - Implementada la apertura de la primera sala al introducir el código correcto.
 - Añadida la interacción con el usuario mediante un botón y prompt().
+
+### Commit 9
+- Añadido un array con los retos de la segunda sala.
+- Utilizado el método filter() para obtener los retos pendientes.
+- Utilizado el método map() para obtener las preguntas.
+- Utilizado el método find() para localizar un reto por su identificador.
