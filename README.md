@@ -72,3 +72,12 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Utilizado el método filter() para obtener los retos pendientes.
 - Utilizado el método map() para obtener las preguntas.
 - Utilizado el método find() para localizar un reto por su identificador.
+
+### Commit 10
+- Creado un Map para almacenar las pistas de la segunda sala.
+- Utilizados set() y get() para añadir y consultar pistas.
+- Creado un Set para almacenar las pistas descubiertas.
+- Utilizados add() y has() para gestionar las pistas.
+- Utilizado spread para copiar el array de retos.
+- Utilizada la desestructuración para extraer propiedades de un objeto.
+- Utilizado Array.from() para convertir las claves y valores del Map en arrays.
