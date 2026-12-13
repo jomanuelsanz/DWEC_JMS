@@ -59,3 +59,10 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Comparadas las diferencias entre la copia superficial y la copia profunda.
 - Comprobado que modificar el objeto anidado de la copia profunda no modifica el original.
 
+### Commit 8
+- Añadida la lógica para resolver el reto de la primera sala.
+- Incorporada la comprobación del código de la puerta.
+- Añadido un sistema de tres intentos.
+- Introducido el control de excepciones mediante try...catch.
+- Implementada la apertura de la primera sala al introducir el código correcto.
+- Añadida la interacción con el usuario mediante un botón y prompt().
