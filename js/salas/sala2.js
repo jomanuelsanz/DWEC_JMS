@@ -1,13 +1,13 @@
 
 // Segunda sala del juego de escape
 
-// Array con los retos de la segunda sala
+// ARRAY CON LOS RETOS DE LA SEGUNDA SALA
 const retos = [
     {
         id: 1,
         pregunta: "¿Cuánto es 5 + 3?",
         respuesta: 8,
-        resuelto: true
+        resuelto: false
     },
     {
         id: 2,
@@ -26,91 +26,167 @@ const retos = [
 
 // MÉTODOS DE ARRAYS
 
-// 1. FILTER: obtener los retos que todavía no están resueltos
+// FILTER: obtener los retos pendientes
 const retosPendientes = retos.filter(function(reto) {
     return reto.resuelto === false;
 });
 
-console.log("Retos pendientes:");
-console.log(retosPendientes);
-
-
-// 2. MAP: obtener un array que contenga solamente las preguntas
+// MAP: obtener solamente las preguntas
 const preguntas = retos.map(function(reto) {
     return reto.pregunta;
 });
 
-console.log("Preguntas de los retos:");
-console.log(preguntas);
-
-
-// 3. FIND: buscar un reto concreto por su identificador
+// FIND: buscar el primer reto
 const retoEncontrado = retos.find(function(reto) {
-    return reto.id === 2;
+    return reto.id === 1;
 });
 
-console.log("Reto encontrado:");
-console.log(retoEncontrado);
+console.log("Retos pendientes:", retosPendientes);
+console.log("Preguntas:", preguntas);
+console.log("Reto encontrado:", retoEncontrado);
 
 
-// MAP Y SET PARA ALMACENAR PISTAS
+// MAP PARA ALMACENAR LAS PISTAS
 
-// Crear un Map para guardar las pistas de la sala
 const pistas = new Map();
 
-pistas.set("caja", "El código tiene cuatro cifras.");
-pistas.set("cuadro", "La primera cifra es un 1.");
-pistas.set("mesa", "La última cifra es un 4.");
-
-console.log("Pista de la caja:");
-console.log(pistas.get("caja"));
-
-console.log("Todas las pistas:");
-console.log(pistas);
+pistas.set(1, "La respuesta es mayor que 5.");
+pistas.set(2, "La respuesta es un número par.");
+pistas.set(3, "La respuesta es el resultado de multiplicar 3 por 3.");
 
 
-// Crear un Set para guardar las pistas descubiertas
-const pistasDescubiertas = new Set();
+// SET PARA ALMACENAR LOS RETOS RESUELTOS
 
-pistasDescubiertas.add("caja");
-pistasDescubiertas.add("cuadro");
-
-console.log("¿He descubierto la pista de la caja?");
-console.log(pistasDescubiertas.has("caja"));
-
-console.log("¿He descubierto la pista de la mesa?");
-console.log(pistasDescubiertas.has("mesa"));
-
-console.log("Pistas descubiertas:");
-console.log(pistasDescubiertas);
+const retosResueltos = new Set();
 
 
 // SPREAD: crear una copia del array de retos
+
 const copiaRetos = [...retos];
 
-console.log("Copia de los retos:");
-console.log(copiaRetos);
+console.log("Copia de los retos:", copiaRetos);
 
 
-// DESESTRUCTURACIÓN: extraer propiedades de un reto
+// DESESTRUCTURACIÓN: extraer propiedades del primer reto
+
 const { pregunta, respuesta } = retoEncontrado;
 
-console.log("Pregunta del reto encontrado:");
-console.log(pregunta);
-
-console.log("Respuesta del reto encontrado:");
-console.log(respuesta);
+console.log("Primera pregunta:", pregunta);
+console.log("Primera respuesta:", respuesta);
 
 
-// ARRAY.FROM: convertir las claves del Map en un array
-const nombresPistas = Array.from(pistas.keys());
+// ARRAY.FROM: convertir las claves y valores del Map en arrays
 
-console.log("Nombres de las pistas:");
-console.log(nombresPistas);
-
-
-// ARRAY.FROM: convertir los valores del Map en un array
+const numerosPistas = Array.from(pistas.keys());
 const textosPistas = Array.from(pistas.values());
 
-console.log("Textos de las pistas:");
-console.log(textosPistas);
+console.log("Números de las pistas:", numerosPistas);
+console.log("Textos de las pistas:", textosPistas);
+
+
+// INTERFAZ DE LA SEGUNDA SALA
+
+const preguntaSala2 = document.getElementById("preguntaSala2");
+const respuestaSala2 = document.getElementById("respuestaSala2");
+const btnComprobarRespuesta = document.getElementById("btnComprobarRespuesta");
+const btnVerPista = document.getElementById("btnVerPista");
+const mensajeSala2 = document.getElementById("mensajeSala2");
+const progresoSala2 = document.getElementById("progresoSala2");
+
+
+// Mostrar el primer reto
+
+let retoActual = 0;
+
+function mostrarReto() {
+
+    if (retoActual < retos.length) {
+
+        preguntaSala2.textContent = retos[retoActual].pregunta;
+
+        respuestaSala2.value = "";
+
+        mensajeSala2.textContent = "";
+
+        progresoSala2.textContent =
+            "Retos completados: " + retosResueltos.size + " de " + retos.length;
+
+    } else {
+
+        preguntaSala2.textContent = "¡Has completado la Sala 2!";
+
+        respuestaSala2.hidden = true;
+        btnComprobarRespuesta.hidden = true;
+        btnVerPista.hidden = true;
+
+        mensajeSala2.textContent = "¡Enhorabuena! Has superado los tres retos.";
+
+        progresoSala2.textContent =
+            "Retos completados: " + retosResueltos.size + " de " + retos.length;
+
+        console.log("Sala 2 completada.");
+    }
+}
+
+
+// COMPROBAR LA RESPUESTA
+
+function comprobarRespuesta() {
+
+    const valorIntroducido = respuestaSala2.value;
+
+    if (valorIntroducido.trim() === "") {
+
+        mensajeSala2.textContent = "Debes introducir una respuesta.";
+
+        return;
+    }
+
+    const respuestaIntroducida = Number(valorIntroducido);
+
+    if (respuestaIntroducida === retos[retoActual].respuesta) {
+
+        // Marcar el reto como resuelto
+        retos[retoActual].resuelto = true;
+
+        // Añadir el identificador al Set
+        retosResueltos.add(retos[retoActual].id);
+
+        mensajeSala2.textContent = "¡Correcto! Has superado este reto.";
+
+        console.log("Retos resueltos:", retosResueltos);
+
+        // Pasar al siguiente reto
+        retoActual++;
+
+        mostrarReto();
+
+    } else {
+
+        mensajeSala2.textContent = "Respuesta incorrecta. Inténtalo de nuevo.";
+
+    }
+}
+
+
+// MOSTRAR LA PISTA DEL RETO ACTUAL
+
+function mostrarPista() {
+
+    const pista = pistas.get(retos[retoActual].id);
+
+    mensajeSala2.textContent = "Pista: " + pista;
+
+}
+
+
+// ACTIVAR LOS BOTONES
+
+btnComprobarRespuesta.addEventListener("click", comprobarRespuesta);
+
+btnVerPista.addEventListener("click", mostrarPista);
+
+
+// Mostrar el primer reto al iniciar el archivo
+
+mostrarReto();

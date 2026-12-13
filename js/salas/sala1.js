@@ -123,6 +123,12 @@ function comprobarCodigo() {
             resultadoSala1.textContent = "¡Correcto! Has abierto la primera sala.";
             mensajeSala1.textContent = "¡Enhorabuena! Has superado la Sala 1.";
 
+            // Mostrar la segunda sala
+            document.getElementById("sala2").hidden = false;
+
+            // Ocultar la primera sala
+            document.getElementById("sala1").hidden = true;
+
             // Desactivar el botón porque la sala ya está abierta
             btnComprobarCodigo.disabled = true;
 

@@ -1,32 +1,57 @@
+
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Juego de Escape - DWEC</title>
-
     <link rel="stylesheet" href="css/style.css">
-
     <script src="js/main.js" defer></script>
 </head>
-
 <body>
 
     <h1>Juego de Escape</h1>
 
     <p>Bienvenido al juego de escape. Tendrás que superar tres salas resolviendo diferentes retos.</p>
-
     <p>¡Demuestra tus conocimientos y consigue escapar!</p>
 
-    <h2>Sala 1: La habitación cerrada</h2>
+    <!-- SALA 1 -->
+    <section id="sala1">
 
-    <p>Necesitas encontrar el código de la puerta para poder escapar.</p>
+        <h2>Sala 1: La habitación cerrada</h2>
 
-    <button id="btnComprobarCodigo">Comprobar código</button>
+        <p>Necesitas encontrar el código de la puerta para poder escapar.</p>
 
-    <p id="mensajeSala1"></p>
-    <p id="resultadoSala1"></p>
+        <button id="btnComprobarCodigo">Comprobar código</button>
+
+        <p id="mensajeSala1"></p>
+        <p id="resultadoSala1"></p>
+
+    </section>
+
+
+    <!-- SALA 2 -->
+    <section id="sala2" hidden>
+
+        <h2>Sala 2: Los retos matemáticos</h2>
+
+        <p>Has conseguido entrar en la segunda sala.</p>
+
+        <p>Para escapar tendrás que resolver los tres retos matemáticos.</p>
+
+        <h3 id="preguntaSala2"></h3>
+
+        <input type="number" id="respuestaSala2" placeholder="Escribe tu respuesta">
+
+        <button id="btnComprobarRespuesta">Comprobar respuesta</button>
+
+        <button id="btnVerPista">Ver pista</button>
+
+        <p id="mensajeSala2"></p>
+
+        <p id="progresoSala2"></p>
+
+    </section>
 
 
     <!-- Archivos JavaScript de las salas -->
@@ -34,5 +59,4 @@
     <script src="js/salas/sala2.js"></script>
 
 </body>
-
 </html>

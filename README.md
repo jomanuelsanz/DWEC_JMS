@@ -81,3 +81,12 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Utilizado spread para copiar el array de retos.
 - Utilizada la desestructuración para extraer propiedades de un objeto.
 - Utilizado Array.from() para convertir las claves y valores del Map en arrays.
+
+### Commit 11
+- Creada la interfaz visual de la segunda sala.
+- Conectada la segunda sala con la resolución de la primera.
+- Añadida la interacción para resolver tres retos matemáticos.
+- Utilizado Map para almacenar las pistas de cada reto.
+- Utilizado Set para registrar los retos completados.
+- Actualizado el progreso de los retos resueltos.
+- Añadida la posibilidad de consultar pistas.
