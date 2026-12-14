@@ -100,3 +100,11 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Creado un método estático.
 - Implementada la comprobación del código final.
 - Conectada la tercera sala con la segunda.
+
+### Commit 13
+- Creada la carpeta clases para organizar las clases del juego.
+- Separada la clase Sala en su propio módulo.
+- Separada la clase SalaFinal en otro módulo.
+- Utilizado export para exportar las clases.
+- Utilizado import para importar las clases.
+- Configurado sala3.js como módulo JavaScript mediante type="module".
