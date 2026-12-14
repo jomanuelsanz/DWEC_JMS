@@ -27,17 +27,17 @@ const retos = [
 // MÉTODOS DE ARRAYS
 
 // FILTER: obtener los retos pendientes
-const retosPendientes = retos.filter(function(reto) {
+const retosPendientes = retos.filter(function (reto) {
     return reto.resuelto === false;
 });
 
 // MAP: obtener solamente las preguntas
-const preguntas = retos.map(function(reto) {
+const preguntas = retos.map(function (reto) {
     return reto.pregunta;
 });
 
 // FIND: buscar el primer reto
-const retoEncontrado = retos.find(function(reto) {
+const retoEncontrado = retos.find(function (reto) {
     return reto.id === 1;
 });
 
@@ -125,6 +125,11 @@ function mostrarReto() {
             "Retos completados: " + retosResueltos.size + " de " + retos.length;
 
         console.log("Sala 2 completada.");
+
+        // Pasar a la tercera sala
+        document.getElementById("sala2").hidden = true;
+        document.getElementById("sala3").hidden = false;
+
     }
 }
 

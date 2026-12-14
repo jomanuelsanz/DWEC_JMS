@@ -90,3 +90,13 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Utilizado Set para registrar los retos completados.
 - Actualizado el progreso de los retos resueltos.
 - Añadida la posibilidad de consultar pistas.
+
+### Commit 12
+- Creada la tercera sala del juego.
+- Creada la clase Sala y la clase SalaFinal.
+- Aplicada la herencia mediante extends y super().
+- Añadida una propiedad privada para almacenar el código secreto.
+- Añadida una propiedad estática para controlar los intentos.
+- Creado un método estático.
+- Implementada la comprobación del código final.
+- Conectada la tercera sala con la segunda.
