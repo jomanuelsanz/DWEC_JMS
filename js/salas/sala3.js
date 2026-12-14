@@ -61,9 +61,7 @@ function comprobarCodigoFinal() {
 
         if (resultado === "correcto") {
 
-            mensajeSala3.textContent =
-                "¡Enhorabuena! Has conseguido escapar. ¡Has completado el juego!";
-
+            // Desactivar los elementos de la tercera sala
             btnComprobarSala3.disabled = true;
 
             btnVerPistaSala3.disabled = true;
@@ -71,6 +69,11 @@ function comprobarCodigoFinal() {
             codigoSala3.disabled = true;
 
             console.log("Juego completado.");
+
+            // Ocultar la tercera sala y mostrar la pantalla final
+            document.getElementById("sala3").hidden = true;
+
+            document.getElementById("finalJuego").hidden = false;
 
         } else if (resultado === "agotado") {
 

@@ -76,8 +76,8 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 ### Commit 10
 - Creado un Map para almacenar las pistas de la segunda sala.
 - Utilizados set() y get() para añadir y consultar pistas.
-- Creado un Set para almacenar las pistas descubiertas.
-- Utilizados add() y has() para gestionar las pistas.
+- Creado un Set para almacenar las pistas consultadas.
+- Utilizados add() y has() para registrar y comprobar las pistas consultadas.
 - Utilizado spread para copiar el array de retos.
 - Utilizada la desestructuración para extraer propiedades de un objeto.
 - Utilizado Array.from() para convertir las claves y valores del Map en arrays.
@@ -87,7 +87,7 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Conectada la segunda sala con la resolución de la primera.
 - Añadida la interacción para resolver tres retos matemáticos.
 - Utilizado Map para almacenar las pistas de cada reto.
-- Utilizado Set para registrar los retos completados.
+- Mantenido el seguimiento de los retos completados mediante el propio array.
 - Actualizado el progreso de los retos resueltos.
 - Añadida la posibilidad de consultar pistas.
 
@@ -118,3 +118,8 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Añadido el control de excepciones mediante try/catch.
 - Mejorados los mensajes de finalización del juego.
 - Comprobado el funcionamiento de las tres salas.
+
+### Commit 15
+- Adaptado el uso de Set para registrar las pistas consultadas.
+- Añadida una pantalla final independiente al completar el juego.
+- Mejorada la experiencia de finalización de la tercera sala.

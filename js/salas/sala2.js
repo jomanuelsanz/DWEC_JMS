@@ -85,7 +85,30 @@ const copiaRetos = [...retos];
 console.log("Copia de los retos:", copiaRetos);
 
 
-// DESESTRUCTURACIÓN
+// SPREAD: crear un nuevo array añadiendo un reto
+
+const nuevosRetos = [...retos, {
+
+    id: 4,
+    pregunta: "¿Cuánto es 2 + 2?",
+    respuesta: 4,
+    resuelto: false
+
+}];
+
+console.log("Nuevo array de retos:", nuevosRetos);
+
+
+// DESESTRUCTURACIÓN DE ARRAYS
+
+const [primerReto, segundoReto] = retos;
+
+console.log("Primer reto:", primerReto);
+
+console.log("Segundo reto:", segundoReto);
+
+
+// DESESTRUCTURACIÓN DE OBJETOS
 
 const { pregunta, respuesta } = retoEncontrado;
 
