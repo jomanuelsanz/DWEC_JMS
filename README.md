@@ -108,3 +108,13 @@ El objetivo de esta práctica es desarrollar un juego de escape con tres salas, 
 - Utilizado export para exportar las clases.
 - Utilizado import para importar las clases.
 - Configurado sala3.js como módulo JavaScript mediante type="module".
+
+### Commit 14
+- Mejorada la interfaz de la primera sala.
+- Sustituido el cuadro de diálogo prompt() por un campo de texto.
+- Añadida una pista para descubrir el código de la primera sala.
+- Añadida una pista para descubrir el código de la tercera sala.
+- Mantenidos los tres retos matemáticos y las pistas de la segunda sala.
+- Añadido el control de excepciones mediante try/catch.
+- Mejorados los mensajes de finalización del juego.
+- Comprobado el funcionamiento de las tres salas.

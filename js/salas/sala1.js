@@ -1,169 +1,213 @@
 
 // Primera sala del juego de escape
 
-// Objeto principal de la primera sala
+// OBJETO DE LA PRIMERA SALA
+
 const sala1 = {
+
     nombre: "La habitación cerrada",
+
     descripcion: "Te encuentras en una habitación cerrada. Necesitas encontrar la forma de escapar.",
+
     abierta: false,
+
     intentos: 3,
 
-    // Objeto anidado que representa la puerta
     puerta: {
+
         material: "metal",
+
         bloqueada: true,
+
         codigo: "1234",
 
-        // Método para consultar el estado de la puerta
+        // Método del objeto
         mostrarEstado() {
+
             if (this.bloqueada) {
+
                 return "La puerta está bloqueada";
+
             } else {
+
                 return "La puerta está abierta";
+
             }
+
         }
+
     }
+
 };
 
-// Mostrar información del objeto en consola
+
+// MOSTRAR INFORMACIÓN DEL OBJETO
+
 console.log(sala1);
+
 console.log(sala1.puerta.material);
+
 console.log(sala1.puerta.bloqueada);
+
 console.log(sala1.puerta.codigo);
 
-// Consultar el estado inicial de la puerta
 console.log(sala1.puerta.mostrarEstado());
 
 
-// COMMIT 5: COPIA SUPERFICIAL CON OBJECT.ASSIGN()
+// CLONACIÓN SUPERFICIAL CON OBJECT.ASSIGN
 
-// Crear una copia del objeto sala1
 const copiaSala1 = Object.assign({}, sala1);
 
-// Modificar el nombre de la copia
-copiaSala1.nombre = "Copia de la habitación";
+console.log("¿Comparten la misma puerta?", sala1.puerta === copiaSala1.puerta);
 
-// Comprobar las referencias del objeto anidado
-console.log(
-    "¿Comparten la misma puerta?",
-    sala1.puerta === copiaSala1.puerta
-);
-
-// Modificar una propiedad de la puerta desde la copia
+// Modificar la puerta de la copia
 copiaSala1.puerta.bloqueada = false;
 
-// Mostrar el estado de la puerta en ambos objetos
 console.log("Puerta del objeto original:", sala1.puerta.mostrarEstado());
+
 console.log("Puerta del objeto copiado:", copiaSala1.puerta.mostrarEstado());
 
 
-// COMMIT 7: COPIA PROFUNDA CON STRUCTUREDCLONE()
+// CLONACIÓN PROFUNDA CON STRUCTUREDCLONE
 
-// Crear un objeto con los datos de la sala, sin incluir métodos
+// Creamos un objeto con los datos de la sala.
+// No incluimos funciones porque structuredClone no clona funciones.
+
 const datosSala1 = {
+
     nombre: sala1.nombre,
+
+    descripcion: sala1.descripcion,
+
+    abierta: sala1.abierta,
+
+    intentos: sala1.intentos,
+
     puerta: {
+
         material: sala1.puerta.material,
+
         bloqueada: sala1.puerta.bloqueada,
+
         codigo: sala1.puerta.codigo
+
     }
+
 };
+
 
 // Crear una copia profunda
 const copiaProfundaSala1 = structuredClone(datosSala1);
 
-// Comprobar si comparten el mismo objeto puerta
-console.log(
-    "¿Comparten la puerta?",
-    datosSala1.puerta === copiaProfundaSala1.puerta
-);
+console.log("¿Comparten la puerta?", datosSala1.puerta === copiaProfundaSala1.puerta);
 
 // Modificar la puerta de la copia profunda
 copiaProfundaSala1.puerta.bloqueada = true;
 
-// Mostrar los resultados
 console.log("Puerta original:", datosSala1.puerta.bloqueada);
+
 console.log("Puerta de la copia:", copiaProfundaSala1.puerta.bloqueada);
 
 
-// COMMIT 8: RESOLVER Y ABRIR LA PRIMERA SALA
+// RESTABLECER LOS DATOS PARA COMENZAR EL JUEGO
 
-// Obtener los elementos HTML que vamos a utilizar
+sala1.puerta.bloqueada = true;
+
+sala1.abierta = false;
+
+sala1.intentos = 3;
+
+
+// ELEMENTOS HTML
+
+const codigoSala1 = document.getElementById("codigoSala1");
+
 const btnComprobarCodigo = document.getElementById("btnComprobarCodigo");
+
+const btnVerPistaSala1 = document.getElementById("btnVerPistaSala1");
+
+const pistaSala1 = document.getElementById("pistaSala1");
+
 const mensajeSala1 = document.getElementById("mensajeSala1");
+
 const resultadoSala1 = document.getElementById("resultadoSala1");
 
-// Función para comprobar el código de la puerta
+
+// MOSTRAR LA PISTA
+
+function mostrarPistaSala1() {
+
+    pistaSala1.textContent =
+        "El código tiene cuatro cifras y sigue el orden de los números naturales empezando por el 1.";
+
+}
+
+
+// COMPROBAR EL CÓDIGO
+
 function comprobarCodigo() {
 
     try {
 
-        // Solicitar el código al jugador
-        const codigoIntroducido = prompt("Introduce el código de la puerta:");
+        const codigoIntroducido = codigoSala1.value.trim();
 
-        // Comprobar si el jugador cancela
-        if (codigoIntroducido === null) {
-            resultadoSala1.textContent = "Has cancelado el intento.";
-            return;
-        }
+        if (codigoIntroducido === "") {
 
-        // Comprobar si el campo está vacío
-        if (codigoIntroducido.trim() === "") {
             throw new Error("Debes introducir un código.");
+
         }
 
-        // Comprobar si el código es correcto
         if (codigoIntroducido === sala1.puerta.codigo) {
 
-            // Abrir la puerta y la sala
             sala1.puerta.bloqueada = false;
+
             sala1.abierta = true;
 
-            // Mostrar el resultado
-            resultadoSala1.textContent = "¡Correcto! Has abierto la primera sala.";
-            mensajeSala1.textContent = "¡Enhorabuena! Has superado la Sala 1.";
+            resultadoSala1.textContent =
+                "¡Correcto! Has abierto la primera sala.";
 
-            // Mostrar la segunda sala
-            document.getElementById("sala2").hidden = false;
+            mensajeSala1.textContent =
+                "¡Enhorabuena! Has superado la Sala 1.";
 
-            // Ocultar la primera sala
-            document.getElementById("sala1").hidden = true;
-
-            // Desactivar el botón porque la sala ya está abierta
             btnComprobarCodigo.disabled = true;
+
+            codigoSala1.disabled = true;
+
+            btnVerPistaSala1.disabled = true;
 
             console.log("Sala 1 completada.");
 
+            console.log(sala1.puerta.mostrarEstado());
+
+            // Mostrar la segunda sala
+            document.getElementById("sala1").hidden = true;
+
+            document.getElementById("sala2").hidden = false;
+
         } else {
 
-            // Restar un intento
             sala1.intentos--;
 
-            // Mostrar los intentos restantes
-            mensajeSala1.textContent = "Te quedan " + sala1.intentos + " intentos.";
+            mensajeSala1.textContent =
+                "Código incorrecto. Te quedan " + sala1.intentos + " intentos.";
 
-            // Comprobar si se han agotado los intentos
+            resultadoSala1.textContent = "";
+
             if (sala1.intentos === 0) {
 
-                resultadoSala1.textContent = "Has agotado todos los intentos. La sala sigue cerrada.";
+                resultadoSala1.textContent =
+                    "Has agotado todos los intentos. La sala sigue cerrada.";
 
-                // Desactivar el botón
                 btnComprobarCodigo.disabled = true;
 
-            } else {
-
-                resultadoSala1.textContent = "Código incorrecto. Inténtalo de nuevo.";
+                codigoSala1.disabled = true;
 
             }
 
         }
 
-        // Mostrar el estado actual de la puerta
-        console.log(sala1.puerta.mostrarEstado());
-
     } catch (error) {
 
-        // Controlar los errores y mostrarlos en la página
         resultadoSala1.textContent = error.message;
 
         console.log("Error:", error.message);
@@ -172,5 +216,9 @@ function comprobarCodigo() {
 
 }
 
-// Ejecutar la función cuando se pulse el botón
+
+// ACTIVAR LOS BOTONES
+
 btnComprobarCodigo.addEventListener("click", comprobarCodigo);
+
+btnVerPistaSala1.addEventListener("click", mostrarPistaSala1);

@@ -1,4 +1,6 @@
 
+// Tercera sala del juego de escape
+
 // Importar la clase SalaFinal desde su módulo
 import { SalaFinal } from "../clases/SalaFinal.js";
 
@@ -14,6 +16,7 @@ const salaFinal = new SalaFinal(
 console.log(salaFinal.mostrarInformacion());
 
 console.log("Intentos máximos:");
+
 console.log(SalaFinal.obtenerIntentosMaximos());
 
 
@@ -23,49 +26,81 @@ const codigoSala3 = document.getElementById("codigoSala3");
 
 const btnComprobarSala3 = document.getElementById("btnComprobarSala3");
 
+const btnVerPistaSala3 = document.getElementById("btnVerPistaSala3");
+
+const pistaSala3 = document.getElementById("pistaSala3");
+
 const mensajeSala3 = document.getElementById("mensajeSala3");
+
+
+// MOSTRAR LA PISTA
+
+function mostrarPistaSala3() {
+
+    pistaSala3.textContent =
+        "El código corresponde al año actual.";
+
+}
 
 
 // COMPROBAR EL CÓDIGO FINAL
 
 function comprobarCodigoFinal() {
 
-    const codigoIntroducido = codigoSala3.value.trim();
+    try {
 
-    if (codigoIntroducido === "") {
+        const codigoIntroducido = codigoSala3.value.trim();
 
-        mensajeSala3.textContent = "Debes introducir un código.";
+        if (codigoIntroducido === "") {
 
-        return;
+            throw new Error("Debes introducir un código.");
 
-    }
+        }
 
-    const resultado = salaFinal.comprobarCodigo(codigoIntroducido);
+        const resultado = salaFinal.comprobarCodigo(codigoIntroducido);
 
-    if (resultado === "correcto") {
+        if (resultado === "correcto") {
 
-        mensajeSala3.textContent = "¡Enhorabuena! Has conseguido escapar.";
+            mensajeSala3.textContent =
+                "¡Enhorabuena! Has conseguido escapar. ¡Has completado el juego!";
 
-        btnComprobarSala3.disabled = true;
+            btnComprobarSala3.disabled = true;
 
-        console.log("Juego completado.");
+            btnVerPistaSala3.disabled = true;
 
-    } else if (resultado === "agotado") {
+            codigoSala3.disabled = true;
 
-        mensajeSala3.textContent = "Has agotado todos los intentos. No has conseguido escapar.";
+            console.log("Juego completado.");
 
-        btnComprobarSala3.disabled = true;
+        } else if (resultado === "agotado") {
 
-    } else {
+            mensajeSala3.textContent =
+                "Has agotado todos los intentos. No has conseguido escapar.";
 
-        mensajeSala3.textContent =
-            "Código incorrecto. Te quedan " + salaFinal.intentos + " intentos.";
+            btnComprobarSala3.disabled = true;
+
+            codigoSala3.disabled = true;
+
+        } else {
+
+            mensajeSala3.textContent =
+                "Código incorrecto. Te quedan " + salaFinal.intentos + " intentos.";
+
+        }
+
+    } catch (error) {
+
+        mensajeSala3.textContent = error.message;
+
+        console.log("Error:", error.message);
 
     }
 
 }
 
 
-// ACTIVAR EL BOTÓN
+// ACTIVAR LOS BOTONES
 
 btnComprobarSala3.addEventListener("click", comprobarCodigoFinal);
+
+btnVerPistaSala3.addEventListener("click", mostrarPistaSala3);
